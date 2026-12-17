@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom & Blossoms | Flower Boutique</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff8fb;
+    color: #493b42;
+}
+
+/* HEADER */
+
+header {
+    background: #f9dce8;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a83d69;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo svg {
+    width: 42px;
+    height: 42px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #633d50;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #c04f80;
+}
+
+/* PAGE SECTIONS */
+
+.page {
+    display: none;
+    min-height: 70vh;
+}
+
+.page.active {
+    display: block;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 480px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: linear-gradient(110deg, #fff0f5, #f9dce8);
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    color: #a83d69;
+    font-size: 46px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 42%;
+    max-width: 450px;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+.btn {
+    display: inline-block;
+    background: #b94e7b;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background: #92385f;
+}
+
+/* COMMON SECTION */
+
+.section {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #a83d69;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.section p {
+    line-height: 1.8;
+}
+
+/* PRODUCTS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px #e9cbd8;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.product-card h3 {
+    margin: 12px 0 7px;
+    color: #9e4268;
+}
+
+.price {
+    color: #b94e7b;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.product-card button {
+    margin-top: 8px;
+}
+
+/* SHOP CONTROLS */
+
+.controls {
+    margin: 25px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.controls input,
+.controls select {
+    padding: 11px;
+    border: 1px solid #e4b6ca;
+    border-radius: 8px;
+    background: white;
+}
+
+/* ABOUT */
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    line-height: 2;
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px #e9cbd8;
+}
+
+.contact-box input,
+.contact-box textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #e4b6ca;
+    border-radius: 8px;
+}
+
+/* CART */
+
+.cart-box {
+    max-width: 700px;
+    margin: 25px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px #e9cbd8;
+    text-align: left;
+}
+
+.cart-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0dce5;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #f4cbdc;
+    padding: 35px 7%;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    text-align: left;
+}
+
+footer h3 {
+    color: #92385f;
+    margin-bottom: 12px;
+}
+
+footer p {
+    line-height: 1.9;
+}
+
+footer a {
+    color: #633d50;
+    text-decoration: none;
+}
+
+.copyright {
+    margin-top: 25px;
+    border-top: 1px solid #dfa9c0;
+    padding-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero img {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER AND LOGO -->
+
+<header>
+    <div class="logo">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Flower logo">
+            <g fill="#c65c89">
+                <ellipse cx="50" cy="24" rx="12" ry="21"/>
+                <ellipse cx="50" cy="76" rx="12" ry="21"/>
+                <ellipse cx="24" cy="50" rx="21" ry="12"/>
+                <ellipse cx="76" cy="50" rx="21" ry="12"/>
+                <ellipse cx="32" cy="32" rx="12" ry="19" transform="rotate(-45 32 32)"/>
+                <ellipse cx="68" cy="32" rx="12" ry="19" transform="rotate(45 68 32)"/>
+                <ellipse cx="32" cy="68" rx="12" ry="19" transform="rotate(45 32 68)"/>
+                <ellipse cx="68" cy="68" rx="12" ry="19" transform="rotate(-45 68 68)"/>
+            </g>
+            <circle cx="50" cy="50" r="12" fill="#f5c45e"/>
+        </svg>
+        <span>Bloom & Blossoms</span>
+    </div>
+
+    <nav>
+        <a href="#home" target="_blank">Home</a>
+        <a href="#about" target="_blank">About</a>
+        <a href="#shop" target="_blank">Shop</a>
+        <a href="#contact" target="_blank">Contact</a>
+        <a href="#cart" target="_blank">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<main>
+<section id="home" class="page">
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Flowers That Speak From The Heart</h1>
+            <p>
+                Welcome to Bloom & Blossoms! Discover beautiful fresh flowers
+                and thoughtfully designed bouquets for every special moment.
+                Make every day more colourful with our flowers.
+            </p>
+            <a href="#shop" target="_blank" class="btn">Explore Our Flowers</a>
+        </div>
+
+        <img
+            src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900"
+            alt="Beautiful flower bouquet">
+    </div>
+
+    <div class="section">
+        <h2>Welcome to Bloom & Blossoms</h2>
+        <p>Bringing happiness, beauty and freshness through flowers.</p>
+    </div>
+</section>
+
+<!-- ABOUT PAGE -->
+
+<section id="about" class="page section">
+    <div class="about-content">
+        <h2>About Our Flower Shop</h2>
+        <p>
+            Bloom & Blossoms is a flower boutique created to make every
+            occasion memorable. We believe flowers are a beautiful way
+            to express love, happiness, gratitude and appreciation.
+        </p>
+        <br>
+        <p>
+            We offer carefully arranged bouquets, roses, sunflowers,
+            lilies and beautiful floral collections. Our aim is to provide
+            lovely flowers and a pleasant shopping experience to every customer.
+        </p>
+        <br>
+        <h2>Why Choose Us?</h2>
+        <p>Fresh flower collections</p>
+        <p>Beautiful bouquet arrangements</p>
+        <p>Affordable prices</p>
+        <p>Special flowers for every occasion</p>
+    </div>
+</section>
+
+<!-- SHOP PAGE -->
+
+<section id="shop" class="page section">
+    <h2>Our Flower Collection</h2>
+    <p>Choose your favourite flowers and add them to your cart.</p>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search flowers...">
+
+        <select id="category">
+            <option value="all">All Flowers</option>
+            <option value="roses">Roses</option>
+            <option value="sunflowers">Sunflowers</option>
+            <option value="lilies">Lilies</option>
+            <option value="bouquets">Bouquets</option>
+        </select>
+    </div>
+
+    <div class="products" id="product-list"></div>
+</section>
+
+<!-- CONTACT PAGE -->
+
+<section id="contact" class="page section">
+    <h2>Contact Us</h2>
+    <p>We would love to hear from you!</p>
+
+    <div class="contact-box">
+        <form id="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="tel" placeholder="Your Phone Number">
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+            <button class="btn" type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- CART PAGE -->
+
+<section id="cart" class="page section">
+    <h2>Your Shopping Cart</h2>
+    <div class="cart-box">
+        <div id="cart-items">Your cart is empty.</div>
+        <h3 id="cart-total">Total: ₹0</h3>
+        <br>
+        <button class="btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER: SHOP DETAILS, ADDRESS AND CONTACT -->
+
+<footer>
+    <div class="footer-content">
+
+        <div>
+            <h3>Bloom & Blossoms</h3>
+            <p>
+                Bringing beauty and happiness through fresh flowers.
+                Make every occasion special with our beautiful bouquets.
+            </p>
+        </div>
+
+        <div>
+            <h3>Shop Details</h3>
+            <p>Flower Boutique</p>
+            <p>Fresh Flowers & Bouquets</p>
+            <p>Custom Flower Arrangements</p>
+            <p>Opening Hours: 10:00 AM – 8:00 PM</p>
+        </div>
+
+        <div>
+            <h3>Our Address</h3>
+            <p>Bloom & Blossoms Flower Boutique</p>
+            <p>Enter Your Shop Address Here</p>
+            <p>City, State, PIN Code</p>
+        </div>
+
+        <div>
+            <h3>Contact Information</h3>
+            <p>Contact No: +91 XXXXX XXXXX</p>
+            <p>Email: bloomsandblossoms@example.com</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        <p>© 2026 Bloom & Blossoms. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+
+/* PRODUCT DATA */
+
+const products = [
+    {
+        name: "Red Rose",
+        price: 199,
+        category: "roses",
+        image: "https://images.unsplash.com/photo-1548586196-aa5803b77379?w=600"
+    },
+    {
+        name: "Pink Roses",
+        price: 249,
+        category: "roses",
+        image: "https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600"
+    },
+    {
+        name: "Sunny Sunflower",
+        price: 199,
+        category: "sunflowers",
+        image: "https://images.unsplash.com/photo-1597848212624-e6c0b7a7c1d7?w=600"
+    },
+    {
+        name: "White Lily",
+        price: 299,
+        category: "lilies",
+        image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=600"
+    },
+    {
+        name: "Beautiful Bouquet",
+        price: 349,
+        category: "bouquets",
+        image: "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=600"
+    },
+    {
+        name: "Pink Flower Bouquet",
+        price: 329,
+        category: "bouquets",
+        image: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=600"
+    }
+];
+
+let cart = [];
+
+/* NAVIGATION */
+
+function showPage() {
+    const pageId = location.hash.replace("#", "") || "home";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage && selectedPage.classList.contains("page")) {
+        selectedPage.classList.add("active");
+    } else {
+        document.getElementById("home").classList.add("active");
+    }
+
+    if (pageId === "cart") {
+        displayCart();
+    }
+}
+
+window.addEventListener("hashchange", showPage);
+showPage();
+
+/* DISPLAY PRODUCTS */
+
+function displayProducts() {
+    const list = document.getElementById("product-list");
+    const searchValue = document.getElementById("search").value.toLowerCase();
+    const categoryValue = document.getElementById("category").value;
+
+    list.innerHTML = "";
+
+    const filteredProducts = products.filter(product => {
+        const matchesSearch = product.name.toLowerCase().includes(searchValue);
+        const matchesCategory =
+            categoryValue === "all" || product.category === categoryValue;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    if (filteredProducts.length === 0) {
+        list.innerHTML = "<p>No flowers found.</p>";
+        return;
+    }
+
+    filteredProducts.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            <p class="price">₹${product.price}</p>
+            <button class="btn">Add to Cart</button>
+        `;
+
+        card.querySelector("button").addEventListener("click", () => {
+            addToCart(product.name);
+        });
+
+        list.appendChild(card);
+    });
+}
+
+document.getElementById("search").addEventListener("input", displayProducts);
+document.getElementById("category").addEventListener("change", displayProducts);
+
+displayProducts();
+
+/* ADD TO CART */
+
+function addToCart(productName) {
+    const product = products.find(item => item.name === productName);
+    const existingItem = cart.find(item => item.name === productName);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    updateCartCount();
+    alert(productName + " added to cart!");
+}
+
+/* UPDATE CART COUNT */
+
+function updateCartCount() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById("cart-count").textContent = totalItems;
+}
+
+/* DISPLAY CART */
+
+function displayCart() {
+    const cartItems = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.textContent = "Your cart is empty.";
+        cartTotal.textContent = "Total: ₹0";
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+
+        const div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.innerHTML = `
+            <span>
+                ${item.name} × ${item.quantity}
+                <br>₹${item.price * item.quantity}
+            </span>
+            <button class="btn">Remove</button>
+        `;
+
+        div.querySelector("button").addEventListener("click", () => {
+            cart.splice(index, 1);
+            updateCartCount();
+            displayCart();
+        });
+
+        cartItems.appendChild(div);
+    });
+
+    cartTotal.textContent = "Total: ₹" + total;
+}
+
+/* CHECKOUT DEMO */
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Thank you for shopping with Bloom & Blossoms!");
+
+    cart = [];
+    updateCartCount();
+    displayCart();
+}
+
+/* CONTACT FORM DEMO */
+
+document.getElementById("contact-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Thank you! Your message has been received in this demo.");
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
